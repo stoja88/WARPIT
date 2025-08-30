@@ -1,0 +1,310 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Neutral brand palette (Light) */
+  --brand-bg: #f8fafc;           /* slate-50 */
+  --brand-fg: #0f172a;           /* slate-950 text */
+  --brand-surface: #ffffff;      /* cards/navs */
+  --brand-surface-2: #f1f5f9;    /* slate-100 */
+  --brand-border: #e2e8f0;       /* slate-200 */
+  --brand-muted: #64748b;        /* slate-500 */
+  --brand-primary: #0ea5e9;      /* sky-500 */
+  --brand-primary-contrast: #ffffff;
+
+  /* Simplified, accessible states */
+  --brand-success: #10b981;      /* emerald-500 */
+  --brand-warning: #f59e0b;      /* amber-500 */
+  --brand-danger:  #ef4444;      /* red-500 */
+}
+
+/***** Dark theme overrides *****/
+.dark {
+  --brand-bg: #020617;           /* slate-950 */
+  --brand-fg: #e2e8f0;           /* slate-200 */
+  --brand-surface: #0b1220;      /* custom dark surface */
+  --brand-surface-2: #0f172a;    /* slate-900 */
+  --brand-border: #1f2937;       /* slate-800 */
+  --brand-muted: #94a3b8;        /* slate-400 */
+  --brand-primary: #38bdf8;      /* sky-400 */
+  --brand-primary-contrast: #0b1220;
+}
+
+::selection { 
+  background: var(--msx-red); 
+  color: #fff; 
+}
+
+html, body { 
+  height: 100%; 
+  scroll-behavior: smooth;
+}
+
+/* Balanced buttons (redefine previous tech classes to look neutral) */
+.btn-tech {
+  background: var(--brand-primary);
+  color: var(--brand-primary-contrast);
+  border: 1px solid color-mix(in oklab, var(--brand-primary), black 15%);
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.btn-tech:hover {
+  background: color-mix(in oklab, var(--brand-primary), black 10%);
+  border-color: color-mix(in oklab, var(--brand-primary), black 25%);
+}
+
+.btn-tech-secondary {
+  background: var(--brand-surface-2);
+  color: var(--brand-fg);
+  border: 1px solid var(--brand-border);
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-tech-secondary:hover {
+  background: color-mix(in oklab, var(--brand-surface-2), black 5%);
+  border-color: color-mix(in oklab, var(--brand-border), black 15%);
+}
+
+.btn-tech-outline {
+  background: transparent;
+  color: var(--brand-fg);
+  border: 1px solid var(--brand-border);
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-tech-outline:hover {
+  background: var(--brand-surface-2);
+}
+
+.tech-gradient {
+  background: var(--tech-gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.tech-card {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tech-card:hover {
+  border-color: color-mix(in oklab, var(--brand-border), black 15%);
+}
+
+.tech-glass {
+  background: var(--tech-bg-glass);
+  backdrop-filter: blur(30px);
+  border: 1px solid var(--tech-border-secondary);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.tech-glow {
+  box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.tech-glow:hover {
+  box-shadow: 0 0 40px rgba(0, 217, 255, 0.5);
+}
+
+/* Legacy Support */
+.btn-brand {
+  background: var(--tech-gradient-primary);
+  color: var(--tech-text-primary);
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+}
+
+.btn-brand:hover { 
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 217, 255, 0.4);
+  color: var(--tech-text-primary);
+}
+
+.brand-gradient {
+  background: var(--tech-gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.msx-card {
+  background: var(--tech-bg-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--tech-border-primary);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.msx-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 217, 255, 0.15);
+  border-color: var(--tech-primary);
+}
+
+.msx-glass {
+  background: var(--tech-bg-glass);
+  backdrop-filter: blur(30px);
+  border: 1px solid var(--tech-border-secondary);
+}
+
+.dark .msx-glass {
+  background: var(--tech-bg-glass);
+  border-color: var(--tech-border-primary);
+}
+
+/* Reduced motion and toned-down animations */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Keep utility names but neutralize intensity */
+.animate-slideUp { animation: none; }
+.animate-slideIn { animation: none; }
+.animate-fadeIn { animation: none; }
+.animate-pulse-subtle { animation: none; }
+.animate-glow { animation: none; }
+.animate-float { animation: none; }
+.animate-matrix { animation: none; }
+.animate-neon { animation: none; }
+
+.tech-scan::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 217, 255, 0.1) 45%,
+    rgba(0, 217, 255, 0.3) 50%,
+    rgba(0, 217, 255, 0.1) 55%,
+    transparent
+  );
+  animation: scan 2s linear infinite;
+  pointer-events: none;
+}
+
+.tech-border {
+  position: relative;
+  border: 1px solid var(--tech-border-primary);
+}
+
+.tech-border::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  background: var(--tech-gradient-primary);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.tech-border:hover::before {
+  opacity: 1;
+}
+
+.tech-text-glow {
+  text-shadow: 
+    0 0 5px var(--tech-primary),
+    0 0 10px var(--tech-primary),
+    0 0 15px var(--tech-primary);
+}
+
+/* Status indicators */
+.status-online {
+  color: var(--tech-accent);
+  position: relative;
+}
+
+.status-online::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--tech-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--tech-accent);
+  animation: pulse 2s infinite;
+}
+
+.status-error {
+  color: var(--tech-error);
+  position: relative;
+}
+
+.status-error::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--tech-error);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--tech-error);
+  animation: pulse 2s infinite;
+}
+
+.status-warning {
+  color: var(--tech-warning);
+  position: relative;
+}
+
+.status-warning::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--tech-warning);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--tech-warning);
+  animation: pulse 2s infinite;
+}
+
+/* Responsive improvements */
+@media (max-width: 640px) {
+  .msx-card, .tech-card {
+    margin-bottom: 1rem;
+  }
+  
+  .animate-slideUp {
+    animation-duration: 0.4s;
+  }
+  
+  .tech-text-glow {
+    text-shadow: 
+      0 0 3px var(--tech-primary),
+      0 0 6px var(--tech-primary);
+  }
+}
+

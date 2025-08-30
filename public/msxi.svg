@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="28" viewBox="0 0 120 28" role="img" aria-label="MSX International">
+  <rect fill="none" width="120" height="28"/>
+  <g fill="none" stroke="none">
+    <text x="0" y="20" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#0b2a5b">MSX</text>
+    <text x="56" y="20" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#e31c3d">International</text>
+  </g>
+</svg>
